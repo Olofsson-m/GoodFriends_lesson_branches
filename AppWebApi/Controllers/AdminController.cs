@@ -58,8 +58,6 @@ namespace AppWebApi.Controllers
                 return BadRequest(ex.Message);
             }
         }
-
-
         public AdminController(ILogger<AdminController> logger, IWebHostEnvironment environment)
         {
             _logger = logger;
