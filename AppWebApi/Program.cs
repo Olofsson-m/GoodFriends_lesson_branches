@@ -15,6 +15,10 @@ builder.Services.AddControllers().AddNewtonsoftJson(options =>
     options.SerializerSettings.ReferenceLoopHandling = Newtonsoft.Json.ReferenceLoopHandling.Ignore);
 builder.Services.AddEndpointsApiExplorer();
 
+var currentDirectory = Directory.GetCurrentDirectory();
+builder.Configuration.SetBasePath(Path.Combine(currentDirectory, "../AppWebApi"))
+    .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true);
+
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddSwaggerGen(c =>
 {

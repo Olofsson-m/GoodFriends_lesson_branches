@@ -15,6 +15,7 @@ namespace AppWebApi.Controllers
     {
         readonly ILogger<AdminController> _logger;
         readonly IWebHostEnvironment _environment;
+        readonly IConfiguration _configuration;
         readonly SeedGenerator _seeder = new SeedGenerator();
 
         //GET: api/admin/helloworld
@@ -58,10 +59,32 @@ namespace AppWebApi.Controllers
                 return BadRequest(ex.Message);
             }
         }
-        public AdminController(ILogger<AdminController> logger, IWebHostEnvironment environment)
+
+        [HttpGet()]
+        [ActionName("Keys")]
+        [ProducesResponseType(200)]
+        public IActionResult Keys()
+        {
+            try
+            {
+                var keys = new 
+                {
+                MyName = _configuration["MyName"]
+                };
+                _logger.LogInformation("Keys endpoint called at {Time}", DateTime.UtcNow);
+                return Ok(keys);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        public AdminController(ILogger<AdminController> logger, IWebHostEnvironment environment, IConfiguration configuration)
         {
             _logger = logger;
             _environment = environment;
+            _configuration = configuration;
         }
     }
 }
