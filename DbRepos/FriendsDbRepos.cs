@@ -67,4 +67,52 @@ public class FriendsDbRepos
         };
         return ret;
     }
+    public async Task<ResponseItemDto<IFriend>> ReadFriendAsync(Guid id, bool flat)
+{
+    IQueryable<FriendDbM> query;
+    
+    if (flat)
+    {
+        // Create query without navigation properties
+        query = _dbContext.Friends.AsNoTracking();
+    }
+    else
+    {
+        // Create query with all navigation properties included
+        query = _dbContext.Friends.AsNoTracking()
+            .Include(i => i.AddressDbM)
+            .Include(i => i.PetsDbM)
+            .Include(i => i.QuotesDbM)
+            .Include(i => i.CreditCardsDbM);
+    }
+
+    // Find the friend by ID and return
+    var friend = await query.FirstOrDefaultAsync(f => f.FriendId == id);
+
+
+    var ret = new ResponseItemDto<IFriend>()
+    {
+        Item = friend,
+        ConnectionString = _dbContext.dbConnection
+    };
+    return ret;
+}
+
+    public async Task<IFriend> DeleteFriendAsync(Guid id)
+    {
+        //Find the instance with matching id
+        var query1 = _dbContext.Friends
+            .Where(i => i.FriendId == id);
+        var item = await query1.FirstOrDefaultAsync<FriendDbM>();
+
+        //If the item does not exists
+        if (item == null) throw new ArgumentException($"Item {id} is not existing");
+
+        //delete in the database model
+        _dbContext.Friends.Remove(item);
+
+        //write to database in a UoW
+        await _dbContext.SaveChangesAsync();
+        return item;
+    }
 }

@@ -59,11 +59,11 @@ namespace AppWebApi.Controllers
 
                 _logger.LogInformation($"{nameof(ReadItem)}: {nameof(idArg)}: {idArg}, {nameof(flatArg)}: {flatArg}");
 
-                //var item = await _service.ReadFriendAsync(idArg, flatArg);
-                //if (item == null) throw new ArgumentException ($"Item with id {id} does not exist");
+                var item = await _service.ReadFriendAsync(idArg, flatArg);
+                if (item == null) throw new ArgumentException ($"Item with id {id} does not exist");
 
-                return Ok();
-                //return Ok(item);         
+                //return Ok();
+                return Ok(item);         
             }
             catch (Exception ex)
             {
@@ -85,12 +85,12 @@ namespace AppWebApi.Controllers
 
                 _logger.LogInformation($"{nameof(DeleteItem)}: {nameof(idArg)}: {idArg}");
 
-                //var item = await _service.DeleteFriendAsync(idArg);
-                //if (item == null) throw new ArgumentException ($"Item with id {id} does not exist");
+                var item = await _service.DeleteFriendAsync(idArg);
+                if (item == null) throw new ArgumentException ($"Item with id {id} does not exist");
 
-                //_logger.LogInformation($"item {idArg} deleted");
-                //return Ok(item);
-                return Ok();         
+                _logger.LogInformation($"item {idArg} deleted");
+                return Ok(item);
+                //return Ok();         
             }
             catch (Exception ex)
             {
